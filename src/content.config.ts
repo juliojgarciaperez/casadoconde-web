@@ -33,6 +33,7 @@ const treatments = defineCollection({
       ]),
     }),
     doctors: z.array(z.enum(["carmen", "gema"])).default([]),
+    showSupportingPhotos: z.boolean().default(true),
     related: z.array(reference("treatments")).default([]),
     faqs: z
       .array(z.object({ question: z.string(), answer: z.string() }))

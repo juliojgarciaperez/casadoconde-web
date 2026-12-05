@@ -3,22 +3,22 @@ order: 5
 name: Blanqueamiento dental
 navLabel: Blanqueamiento dental
 title: Blanqueamiento Dental en Huelva | Clínica Dental Casado Conde
-description: Blanqueamiento dental profesional en Huelva, en clínica o combinado con férulas en casa. Supervisado por tu dentista. Primera visita gratuita.
-h1: Blanqueamiento dental en Huelva
+description: Blanqueamiento dental domiciliario en Huelva con férulas a medida y supervisión odontológica. Primera visita gratuita.
+h1: Blanqueamiento dental domiciliario en Huelva
 badge: Estética dental
-intro: Aclara el color de tus dientes de forma segura con un blanqueamiento profesional supervisado por tu dentista. Antes de empezar revisamos tu boca para elegir la técnica adecuada y que el resultado sea natural y duradero.
-summary: Aclara el tono de tus dientes de forma segura con un blanqueamiento profesional supervisado por tu dentista.
+intro: Realiza el blanqueamiento dental en casa con férulas a medida y bajo la supervisión de tu dentista. En la primera visita revisamos tus dientes y encías y te explicamos cómo aplicar el gel en casa.
+summary: Blanqueamiento dental en casa con férulas a medida y supervisión odontológica.
 highlights:
-  - Blanqueamiento en clínica, en casa con férulas o combinado
+  - Blanqueamiento domiciliario con férulas a medida
   - Revisión previa para descartar caries y sensibilidad
   - Supervisado por una odontóloga experta en estética dental
   - Primera visita gratuita y sin compromiso
-whatsappMessage: Hola, me gustaría pedir una primera visita para valorar un blanqueamiento dental.
+whatsappMessage: Hola, me gustaría pedir una primera visita para valorar un blanqueamiento dental domiciliario.
 procedure:
   type: noninvasive
   alternateNames:
     - Blanqueamiento dental profesional
-    - Blanqueamiento LED
+    - Blanqueamiento dental domiciliario
     - Blanqueamiento con férulas
 image:
   alt: Profesional dental que compara el tono de los dientes de una paciente con una guía de color
@@ -54,25 +54,15 @@ El blanqueamiento dental es un tratamiento estético que **aclara el color de lo
 - **Edad**: con los años el esmalte se vuelve más fino y deja ver la dentina, que es más amarilla.
 - **Algunos medicamentos** o traumatismos en un diente concreto.
 
-## Tipos de blanqueamiento
+## ¿Cómo funciona el blanqueamiento domiciliario?
 
-### Blanqueamiento en clínica
-
-Se aplica un gel blanqueante bajo control profesional, protegiendo las encías. En una sesión se consigue un **cambio visible**.
-
-### Blanqueamiento en casa con férulas
-
-Hacemos unas **férulas a medida** y te damos un gel de menor concentración para usarlo en casa durante unos días o semanas, siempre con nuestras indicaciones y revisiones.
-
-### Blanqueamiento combinado
-
-Combina una sesión en clínica con férulas en casa. Suele ofrecer los **resultados más estables**.
+En nuestra clínica ofrecemos **blanqueamiento dental domiciliario**. Preparamos unas **férulas a medida** y te indicamos cuánto gel poner en ellas y cuánto tiempo llevarlas cada día. Tú las usas en casa y nosotros revisamos la evolución del tratamiento.
 
 ## Cómo es el tratamiento paso a paso
 
-1. **Primera visita gratuita**: revisamos dientes y encías, registramos tu color inicial y te recomendamos la técnica más adecuada.
-2. **Limpieza dental previa**: elimina el sarro y las manchas externas para que el gel actúe mejor.
-3. **Tratamiento**: en clínica, en casa o combinado, según el plan.
+1. **Primera visita gratuita**. Revisamos tus dientes y encías y registramos el tono inicial.
+2. **Preparación de las férulas**. Tomamos las medidas para confeccionar tus férulas y te enseñamos a usarlas con el gel.
+3. **Aplicación en casa**. Usas las férulas siguiendo la pauta que te damos.
 4. **Control final**: comparamos el color con el inicial y te damos pautas de mantenimiento.
 
 ## Consejos después del blanqueamiento

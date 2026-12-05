@@ -22,10 +22,11 @@ procedure:
     - Carillas estéticas
     - Diseño de sonrisa
 image:
-  alt: Primer plano de una mujer sonriente con dientes de aspecto natural
+  alt: Carillas de porcelana junto a un modelo dental sobre una bandeja blanca
   fallback: surgery
 doctors:
   - gema
+showSupportingPhotos: false
 related:
   - blanqueamiento-dental-huelva
   - ortodoncia-invisible-huelva

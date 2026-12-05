@@ -4,16 +4,17 @@ import { cloudinary, type Doctor } from "../data/clinic";
 interface Props {
   doctor: Doctor;
   headingLevel?: "h2" | "h3";
+  showPhoto?: boolean;
 }
 
-const { doctor, headingLevel = "h3" } = Astro.props;
+const { doctor, headingLevel = "h3", showPhoto = true } = Astro.props;
 const Heading = headingLevel;
 ---
 
 <article
   class="bg-card group overflow-hidden rounded-2xl border shadow-lg transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl"
 >
-  <div class="overflow-hidden">
+  {showPhoto && <div class="overflow-hidden">
     <img
       src={cloudinary(doctor.image)}
       alt={doctor.imageAlt}
@@ -23,7 +24,7 @@ const Heading = headingLevel;
       decoding="async"
       class="h-80 w-full object-cover transition-transform duration-500 group-hover:scale-105"
     />
-  </div>
+  </div>}
   <div class="p-8">
     <Heading class="mb-2 text-xl font-bold text-slate-900">{doctor.name}</Heading>
     <p class="mb-3 font-semibold text-slate-800">{doctor.specialties}</p>

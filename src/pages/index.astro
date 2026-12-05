@@ -125,6 +125,20 @@ const featured = treatments.slice(0, 6);
     </div>
   </section>
 
+  <section id="equipo" class="bg-slate-50 py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <SectionHeader badge="Nuestro equipo" icon="users" title="Tu equipo de dentistas en Huelva">
+        <p>
+          Un equipo de especialistas <strong>comprometidas</strong> con brindar la
+          más alta calidad en atención odontológica.
+        </p>
+      </SectionHeader>
+      <div class="grid grid-cols-1 gap-10 md:grid-cols-2">
+        {Object.values(doctors).map((doctor) => <DoctorCard doctor={doctor} />)}
+      </div>
+    </div>
+  </section>
+
   <section id="tratamientos" class="py-24">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <SectionHeader badge="Tratamientos" icon="smile" title="Tratamientos dentales en Huelva">
@@ -154,20 +168,6 @@ const featured = treatments.slice(0, 6);
         >
           Ver todos <Icon name="arrow-right" class="h-4 w-4" />
         </a>
-      </div>
-    </div>
-  </section>
-
-  <section id="equipo" class="bg-slate-50 py-24">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <SectionHeader badge="Nuestro equipo" icon="users" title="Tu equipo de dentistas en Huelva">
-        <p>
-          Un equipo de especialistas <strong>comprometidas</strong> con brindar la
-          más alta calidad en atención odontológica.
-        </p>
-      </SectionHeader>
-      <div class="grid grid-cols-1 gap-10 md:grid-cols-2">
-        {Object.values(doctors).map((doctor) => <DoctorCard doctor={doctor} />)}
       </div>
     </div>
   </section>

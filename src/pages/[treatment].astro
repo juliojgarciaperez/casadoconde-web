@@ -218,7 +218,7 @@ const schema = [
             </p>
           </SectionHeader>
           <div class:list={["mx-auto grid grid-cols-1 gap-10", team.length > 1 ? "md:grid-cols-2" : "max-w-xl"]}>
-            {team.map((doctor) => <DoctorCard doctor={doctor} />)}
+            {team.map((doctor) => <DoctorCard doctor={doctor} showPhoto={data.showSupportingPhotos} />)}
           </div>
         </div>
       </section>
@@ -240,7 +240,7 @@ const schema = [
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader badge="Tratamientos relacionados" icon="smile" title="También te puede interesar" />
           <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {related.map((t) => <TreatmentCard treatment={t} />)}
+            {related.map((t) => <TreatmentCard treatment={t} showPhoto={data.showSupportingPhotos} />)}
           </div>
         </div>
       </section>
