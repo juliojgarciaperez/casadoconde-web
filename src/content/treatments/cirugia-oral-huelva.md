@@ -22,7 +22,7 @@ procedure:
     - Exodoncia
     - Extracción de cordales
 image:
-  alt: Radiografía panorámica dental con muelas del juicio incluidas
+  alt: Dentista que señala las muelas del juicio en una radiografía panorámica
   fallback: xray
 doctors:
   - carmen

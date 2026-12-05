@@ -21,7 +21,7 @@ procedure:
     - Blanqueamiento LED
     - Blanqueamiento con férulas
 image:
-  alt: Comparación del color de los dientes antes y después de un blanqueamiento dental
+  alt: Profesional dental que compara el tono de los dientes de una paciente con una guía de color
   fallback: surgery
 doctors:
   - gema

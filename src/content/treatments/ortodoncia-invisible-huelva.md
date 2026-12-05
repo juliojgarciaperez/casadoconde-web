@@ -21,7 +21,7 @@ procedure:
     - Ortodoncia con alineadores
     - Ortodoncia transparente
 image:
-  alt: Alineador dental transparente de ortodoncia invisible sobre fondo claro
+  alt: Mujer sonriente que sostiene un alineador dental transparente
   fallback: facilities
 doctors: []
 related:

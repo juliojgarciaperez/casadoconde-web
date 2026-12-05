@@ -23,7 +23,7 @@ procedure:
     - Coronas dentales
     - Puentes dentales
 image:
-  alt: Prótesis dental completa de porcelana sobre fondo neutro
+  alt: Prótesis dental completa y puente de cerámica sobre una bandeja blanca
   fallback: facilities
 doctors:
   - carmen

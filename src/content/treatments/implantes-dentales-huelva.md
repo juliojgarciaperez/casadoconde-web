@@ -21,7 +21,7 @@ procedure:
     - Implante dental de titanio
     - Prótesis sobre implantes
 image:
-  alt: Implante dental de titanio con corona de cerámica junto a dientes naturales
+  alt: Implante dental de titanio con corona de cerámica junto a un modelo de mandíbula
   fallback: surgery
 doctors:
   - carmen

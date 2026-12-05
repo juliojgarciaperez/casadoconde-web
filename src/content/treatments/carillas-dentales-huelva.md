@@ -22,7 +22,7 @@ procedure:
     - Carillas estéticas
     - Diseño de sonrisa
 image:
-  alt: Sonrisa natural y luminosa tras un tratamiento de carillas dentales
+  alt: Primer plano de una mujer sonriente con dientes de aspecto natural
   fallback: surgery
 doctors:
   - gema
