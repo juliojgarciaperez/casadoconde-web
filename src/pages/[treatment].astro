@@ -1,0 +1,254 @@
+---
+import { getEntries, render } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import ContactSection from "../components/ContactSection.astro";
+import DoctorCard from "../components/DoctorCard.astro";
+import FaqList from "../components/FaqList.astro";
+import Icon from "../components/Icon.astro";
+import SectionHeader from "../components/SectionHeader.astro";
+import TreatmentCard from "../components/TreatmentCard.astro";
+import TreatmentImage from "../components/TreatmentImage.astro";
+import WhatsAppButton from "../components/WhatsAppButton.astro";
+import { clinic, doctors, formatHours } from "../data/clinic";
+import {
+  absoluteUrl,
+  breadcrumbNode,
+  DENTIST_ID,
+  faqNode,
+  WEBSITE_ID,
+} from "../lib/schema";
+import { getImage } from "astro:assets";
+import {
+  getTreatments,
+  treatmentArtwork,
+  treatmentPath,
+  type Treatment,
+} from "../lib/treatments";
+
+export async function getStaticPaths() {
+  const treatments = await getTreatments();
+  return treatments.map((treatment) => ({
+    params: { treatment: treatment.id },
+    props: { treatment },
+  }));
+}
+
+interface Props {
+  treatment: Treatment;
+}
+
+const { treatment } = Astro.props;
+const { data } = treatment;
+const { Content } = await render(treatment);
+const related = await getEntries(data.related);
+const team = data.doctors.map((id) => doctors[id]);
+
+const path = treatmentPath(treatment.id);
+const url = absoluteUrl(path);
+
+const artwork = treatmentArtwork(treatment.id);
+const ogImage = artwork
+  ? absoluteUrl(
+      (await getImage({ src: artwork, width: 1200, height: 630, fit: "cover", format: "jpeg" })).src,
+    )
+  : undefined;
+const crumbs = [
+  { name: "Inicio", path: "/" },
+  { name: "Tratamientos", path: "/tratamientos/" },
+  { name: data.navLabel, path },
+];
+
+const schema = [
+  {
+    "@type": "MedicalWebPage",
+    "@id": `${url}#webpage`,
+    url,
+    name: data.title,
+    description: data.description,
+    inLanguage: "es-ES",
+    isPartOf: { "@id": WEBSITE_ID },
+    breadcrumb: { "@id": `${url}#breadcrumb` },
+    about: { "@id": `${url}#procedure` },
+    audience: { "@type": "Patient" },
+    lastReviewed: data.updated.toISOString().slice(0, 10),
+    reviewedBy: team.map((d) => ({ "@id": `${clinic.url}#${d.id}` })),
+    publisher: { "@id": DENTIST_ID },
+  },
+  {
+    "@type": "MedicalProcedure",
+    "@id": `${url}#procedure`,
+    name: data.name,
+    alternateName: data.procedure.alternateNames,
+    description: data.summary,
+    url,
+    ...(ogImage ? { image: ogImage } : {}),
+    procedureType:
+      data.procedure.type === "surgical"
+        ? "https://schema.org/SurgicalProcedure"
+        : "https://schema.org/NoninvasiveProcedure",
+    bodyLocation: "Boca y dientes",
+  },
+  breadcrumbNode(path, crumbs),
+  faqNode(path, data.faqs),
+];
+---
+
+<BaseLayout
+  title={data.title}
+  description={data.description}
+  ogTitle={`${data.name} en Huelva | ${clinic.name}`}
+  ogImage={ogImage}
+  schema={schema}
+>
+  <section class="bg-gradient-to-b from-slate-50 to-white pb-16 pt-32">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <Breadcrumbs items={crumbs} />
+      <div class="mt-8 grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
+        <div class="space-y-6">
+          <div
+            class="inline-flex items-center rounded-full bg-slate-100 px-4 py-2 text-sm font-medium text-slate-700"
+          >
+            <Icon name="smile" class="mr-2 h-4 w-4" />
+            {data.badge}
+          </div>
+          <h1 class="text-4xl font-bold leading-tight text-slate-900 sm:text-5xl">
+            {data.h1}
+          </h1>
+          <p class="text-xl leading-relaxed text-slate-600">{data.intro}</p>
+          <ul class="space-y-3">
+            {
+              data.highlights.map((item) => (
+                <li class="flex items-start gap-3 text-slate-700">
+                  <Icon name="circle-check" class="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
+                  <span>{item}</span>
+                </li>
+              ))
+            }
+          </ul>
+          <div class="flex flex-col gap-3 pt-2 sm:flex-row">
+            <WhatsAppButton
+              message={data.whatsappMessage}
+              label="Pide tu primera visita gratis"
+              location="treatment-hero"
+              size="lg"
+            />
+            <a
+              href={`tel:${clinic.phone.e164}`}
+              data-track="phone"
+              data-track-location="treatment-hero"
+              class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-8 py-4 text-lg font-semibold text-slate-900 transition-colors hover:bg-slate-50"
+            >
+              <Icon name="phone" class="h-5 w-5" />
+              {clinic.phone.display}
+            </a>
+          </div>
+        </div>
+        <div class="overflow-hidden rounded-2xl shadow-xl">
+          <TreatmentImage
+            treatment={treatment}
+            eager
+            class="aspect-[3/2] h-full w-full object-cover"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16">
+    <div class="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-3 lg:px-8">
+      <article
+        class="prose prose-lg prose-slate max-w-none lg:col-span-2 prose-headings:font-bold prose-headings:text-slate-900 prose-a:text-slate-900"
+      >
+        <Content />
+      </article>
+
+      <aside class="lg:col-span-1">
+        <div class="space-y-6 lg:sticky lg:top-28">
+          <div class="rounded-2xl bg-slate-900 p-8 text-white shadow-xl">
+            <Icon name="gift" class="mb-4 h-8 w-8 text-slate-300" />
+            <h2 class="mb-3 text-2xl font-bold">Primera visita gratuita</h2>
+            <p class="mb-6 leading-relaxed text-slate-300">
+              Valoramos tu caso, resolvemos tus dudas y te entregamos un plan de
+              tratamiento con presupuesto cerrado, sin compromiso.
+            </p>
+            <WhatsAppButton
+              message={data.whatsappMessage}
+              label="Escríbenos por WhatsApp"
+              variant="light"
+              location="treatment-sidebar"
+              class="w-full"
+            />
+          </div>
+          <div class="rounded-2xl border bg-white p-6">
+            <div class="mb-3 flex items-center gap-2">
+              <Icon name="credit-card" class="h-5 w-5 text-slate-700" />
+              <h2 class="text-lg font-semibold text-slate-900">Financiación a tu medida</h2>
+            </div>
+            <p class="text-slate-600">
+              Te ofrecemos opciones de pago fraccionado para que puedas empezar tu
+              tratamiento sin esperar. Pregúntanos en tu primera visita.
+            </p>
+          </div>
+          <div class="rounded-2xl border bg-white p-6">
+            <div class="mb-3 flex items-center gap-2">
+              <Icon name="map-pin" class="h-5 w-5 text-slate-700" />
+              <h2 class="text-lg font-semibold text-slate-900">En el centro de Huelva</h2>
+            </div>
+            <p class="mb-3 text-slate-600">
+              {clinic.address.street}, {clinic.address.postalCode} {clinic.address.locality}
+            </p>
+            <div class="space-y-1 text-sm text-slate-500">
+              {clinic.hours.map((h) => <p>{h.label}: {formatHours(h.ranges)}</p>)}
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  {
+    team.length > 0 && (
+      <section class="bg-slate-50 py-20">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionHeader badge="Quién te atiende" icon="users" title={`Tu dentista para ${data.navLabel.toLowerCase()} en Huelva`}>
+            <p>
+              En Casado Conde te atiende siempre la misma doctora, desde el
+              diagnóstico hasta las revisiones.
+            </p>
+          </SectionHeader>
+          <div class:list={["mx-auto grid grid-cols-1 gap-10", team.length > 1 ? "md:grid-cols-2" : "max-w-xl"]}>
+            {team.map((doctor) => <DoctorCard doctor={doctor} showPhoto={data.showSupportingPhotos} />)}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="py-20">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <SectionHeader badge="Preguntas frecuentes" icon="help-circle" title={`Dudas sobre ${data.navLabel.toLowerCase()}`}>
+        <p>Las preguntas que más nos hacen nuestros pacientes en Huelva.</p>
+      </SectionHeader>
+      <FaqList faqs={data.faqs} />
+    </div>
+  </section>
+
+  {
+    related.length > 0 && (
+      <section class="bg-slate-50 py-20">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionHeader badge="Tratamientos relacionados" icon="smile" title="También te puede interesar" />
+          <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+            {related.map((t) => <TreatmentCard treatment={t} showPhoto={data.showSupportingPhotos} />)}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <ContactSection
+    title={`Pide cita para ${data.navLabel.toLowerCase()} en Huelva`}
+    whatsappMessage={data.whatsappMessage}
+  />
+</BaseLayout>

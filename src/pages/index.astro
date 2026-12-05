@@ -1,0 +1,216 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ContactSection from "../components/ContactSection.astro";
+import DoctorCard from "../components/DoctorCard.astro";
+import FaqList from "../components/FaqList.astro";
+import Icon from "../components/Icon.astro";
+import SectionHeader from "../components/SectionHeader.astro";
+import TreatmentCard from "../components/TreatmentCard.astro";
+import WhatsAppButton from "../components/WhatsAppButton.astro";
+import { clinic, clinicImages, cloudinary, doctors, formatHours } from "../data/clinic";
+import { faqNode } from "../lib/schema";
+import { getTreatments } from "../lib/treatments";
+
+const treatments = await getTreatments();
+
+const hoursText = clinic.hours
+  .map((h) => `${h.label.toLowerCase()} de ${formatHours(h.ranges)}`)
+  .join(", y los ");
+
+const faqs = [
+  {
+    question: "¿La primera visita es gratuita?",
+    answer:
+      "Sí, tu primera visita en la Clínica Dental Casado Conde es siempre gratuita y sin compromiso. Realizamos una evaluación personalizada de tu salud bucodental y te explicamos las opciones de tratamiento.",
+  },
+  {
+    question: "¿Dónde está la Clínica Dental Casado Conde?",
+    answer: `Estamos en ${clinic.address.street}, ${clinic.address.postalCode} ${clinic.address.locality}, en pleno centro de Huelva.`,
+  },
+  {
+    question: "¿Cuál es el horario de la clínica dental?",
+    answer: `Atendemos de ${hoursText}.`,
+  },
+  {
+    question: "¿Qué tratamientos dentales ofrecen?",
+    answer: `Ofrecemos un servicio integral: ${treatments
+      .map((t) => t.data.navLabel.toLowerCase())
+      .join(", ")}.`,
+  },
+  {
+    question: "¿Ofrecen financiación?",
+    answer:
+      "Sí. Disponemos de opciones de pago fraccionado para tratamientos como implantes, ortodoncia o carillas. Te informamos de todo en tu primera visita.",
+  },
+  {
+    question: "¿Cómo puedo pedir cita?",
+    answer: `Puedes escribirnos por WhatsApp o llamarnos al ${clinic.phone.display}, o enviarnos un email a ${clinic.email}.`,
+  },
+];
+
+const gallery = [
+  clinicImages.waitingRoom,
+  clinicImages.office,
+  clinicImages.facilities,
+  clinicImages.surgery,
+  clinicImages.xray,
+  clinicImages.team,
+];
+
+const featured = treatments.slice(0, 6);
+---
+
+<BaseLayout
+  title="Dentista en Huelva | Clínica Dental Casado Conde"
+  description="Clínica dental en el centro de Huelva: implantes, ortodoncia invisible, carillas y odontología general. Primera visita gratuita. Paseo Independencia 41."
+  ogTitle="Clínica Dental Casado Conde | Dentista en Huelva"
+  schema={[faqNode("/", faqs)]}
+>
+  <section class="relative flex min-h-screen items-center overflow-hidden pt-20">
+    <div class="absolute inset-0 z-0 overflow-hidden blur-sm">
+      <video
+        class="h-full w-full object-cover"
+        src="https://res.cloudinary.com/dvjb4do4c/video/upload/q_auto/v1754727783/WhatsApp_Video_2025-08-03_at_14.34.59_sgcgg9.mp4"
+        poster="https://res.cloudinary.com/dvjb4do4c/video/upload/so_0,c_scale,w_1280,f_auto,q_auto/v1754727783/WhatsApp_Video_2025-08-03_at_14.34.59_sgcgg9.jpg"
+        autoplay
+        loop
+        muted
+        playsinline
+        preload="metadata"
+        aria-hidden="true"></video>
+    </div>
+    <div class="bg-card/70 relative z-10 mx-auto max-w-5xl rounded-2xl px-4 py-16 sm:px-6 lg:px-8">
+      <div class="space-y-10">
+        <div class="space-y-6">
+          <h1 class="text-5xl font-bold leading-tight text-slate-900 sm:text-6xl">
+            Tu Clínica Dental de Confianza
+            <span class="bg-gradient-to-r from-slate-700 to-slate-900 bg-clip-text text-transparent">
+              en Huelva
+            </span>
+          </h1>
+          <p class="text-2xl leading-relaxed text-slate-700">
+            Especialistas en <a href="/implantes-dentales-huelva/" class="font-bold underline decoration-slate-300 underline-offset-4 hover:decoration-slate-900">implantes</a>,{" "}
+            <a href="/ortodoncia-invisible-huelva/" class="font-bold underline decoration-slate-300 underline-offset-4 hover:decoration-slate-900">ortodoncia</a> y{" "}
+            <a href="/carillas-dentales-huelva/" class="font-bold underline decoration-slate-300 underline-offset-4 hover:decoration-slate-900">estética dental</a>.
+            Primera visita gratuita.
+          </p>
+          <p class="text-xl leading-relaxed text-slate-600">
+            En la <strong>Clínica Dental Casado Conde</strong> ofrecemos un servicio
+            integral en odontología general, cirugía e implantología, ortodoncia,
+            endodoncia y odontopediatría. Tu dentista de confianza en el centro de
+            Huelva.
+          </p>
+          <p class="text-xl leading-relaxed text-slate-600">
+            Nuestro compromiso es brindar una atención cercana, honesta y
+            personalizada, basada en la <strong>confianza</strong> con cada
+            paciente. Cuidamos la salud bucodental de toda la familia en un entorno
+            profesional, cómodo y seguro.
+          </p>
+        </div>
+        <div class="flex flex-col gap-4 sm:flex-row">
+          <WhatsAppButton
+            label="Pide tu primera visita gratis"
+            message="Hola, me gustaría pedir cita para una primera visita."
+            location="home-hero"
+            size="lg"
+          />
+          <a
+            href="#tratamientos"
+            class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white/80 px-8 py-4 text-lg font-semibold text-slate-900 transition-colors hover:bg-white"
+          >
+            Ver tratamientos
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="equipo" class="bg-slate-50 py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <SectionHeader badge="Nuestro equipo" icon="users" title="Tu equipo de dentistas en Huelva">
+        <p>
+          Un equipo de especialistas <strong>comprometidas</strong> con brindar la
+          más alta calidad en atención odontológica.
+        </p>
+      </SectionHeader>
+      <div class="grid grid-cols-1 gap-10 md:grid-cols-2">
+        {Object.values(doctors).map((doctor) => <DoctorCard doctor={doctor} />)}
+      </div>
+    </div>
+  </section>
+
+  <section id="tratamientos" class="py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <SectionHeader badge="Tratamientos" icon="smile" title="Tratamientos dentales en Huelva">
+        <p>
+          Todo lo que necesita tu sonrisa en una misma clínica, con un plan
+          personalizado y <strong>presupuesto cerrado</strong> desde la primera
+          visita.
+        </p>
+      </SectionHeader>
+      <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {featured.map((t) => <TreatmentCard treatment={t} />)}
+      </div>
+      <div class="mt-12 flex flex-wrap justify-center gap-3">
+        {
+          treatments.slice(6).map((t) => (
+            <a
+              href={`/${t.id}/`}
+              class="rounded-full border border-slate-300 px-5 py-2 text-sm font-medium text-slate-700 transition-colors hover:border-slate-900 hover:text-slate-900"
+            >
+              {t.data.navLabel}
+            </a>
+          ))
+        }
+        <a
+          href="/tratamientos/"
+          class="inline-flex items-center gap-1 rounded-full bg-slate-900 px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-black"
+        >
+          Ver todos <Icon name="arrow-right" class="h-4 w-4" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="instalaciones" class="py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <SectionHeader badge="Nuestras instalaciones" icon="camera" title="Instalaciones de nuestra clínica dental en Huelva">
+        <p>
+          Instalaciones modernas, equipadas con tecnología dental actual y
+          diseñadas para que estés <strong>cómodo</strong> y tranquilo durante tu
+          visita.
+        </p>
+      </SectionHeader>
+      <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          gallery.map((image) => (
+            <div class="group overflow-hidden rounded-2xl shadow-lg transition-all duration-300 hover:shadow-2xl">
+              <img
+                src={cloudinary(image.path, "f_auto,q_auto,c_fill,w_600,h_450")}
+                srcset={`${cloudinary(image.path, "f_auto,q_auto,c_fill,w_600,h_450")} 600w, ${cloudinary(image.path, "f_auto,q_auto,c_fill,w_1000,h_750")} 1000w`}
+                sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                alt={image.alt}
+                width="600"
+                height="450"
+                loading="lazy"
+                decoding="async"
+                class="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-110"
+              />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-slate-50 py-24">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <SectionHeader badge="Preguntas frecuentes" icon="help-circle" title="Preguntas frecuentes sobre nuestra clínica dental">
+        <p>Resolvemos las dudas más habituales antes de tu primera visita.</p>
+      </SectionHeader>
+      <FaqList faqs={faqs} />
+    </div>
+  </section>
+
+  <ContactSection />
+</BaseLayout>

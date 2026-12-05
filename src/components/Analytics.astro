@@ -1,0 +1,48 @@
+---
+import { analytics } from "../data/clinic";
+
+// Consent Mode v2: every storage type starts denied and is only granted after
+// the visitor accepts in the cookie banner. Must run before GTM / gtag load.
+const consentBootstrap = `
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {
+  ad_storage: 'denied',
+  ad_user_data: 'denied',
+  ad_personalization: 'denied',
+  analytics_storage: 'denied',
+  functionality_storage: 'granted',
+  security_storage: 'granted',
+  wait_for_update: 500
+});
+gtag('set', 'ads_data_redaction', true);
+gtag('set', 'url_passthrough', true);
+try {
+  var stored = JSON.parse(localStorage.getItem('cc-consent') || 'null');
+  if (stored && stored.v === 1) {
+    var ads = stored.ads ? 'granted' : 'denied';
+    gtag('consent', 'update', {
+      analytics_storage: stored.analytics ? 'granted' : 'denied',
+      ad_storage: ads,
+      ad_user_data: ads,
+      ad_personalization: ads
+    });
+  }
+} catch (e) {}
+`;
+
+const gtmLoader = `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${analytics.gtmId}');`;
+
+const gtagConfig = `gtag('js', new Date());
+gtag('config', '${analytics.ga4Id}');
+gtag('config', '${analytics.adsId}');`;
+---
+
+<script is:inline set:html={consentBootstrap} />
+<script is:inline set:html={gtmLoader} />
+<script
+  is:inline
+  async
+  src={`https://www.googletagmanager.com/gtag/js?id=${analytics.ga4Id}`}
+></script>
+<script is:inline set:html={gtagConfig} />

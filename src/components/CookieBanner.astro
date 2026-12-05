@@ -1,0 +1,179 @@
+---
+import Icon from "./Icon.astro";
+---
+
+<div
+  id="cookie-banner"
+  role="dialog"
+  aria-modal="false"
+  aria-labelledby="cookie-banner-title"
+  class="fixed inset-x-0 bottom-0 z-[60] hidden p-4 sm:p-6"
+>
+  <div
+    class="mx-auto max-w-3xl rounded-2xl border border-gray-200 bg-white p-6 shadow-2xl"
+  >
+    <div class="mb-3 flex items-center gap-2">
+      <Icon name="cookie" class="h-5 w-5 text-slate-700" />
+      <h2 id="cookie-banner-title" class="text-lg font-semibold text-slate-900">
+        Tu privacidad
+      </h2>
+    </div>
+    <p class="mb-4 text-sm leading-relaxed text-slate-600">
+      Usamos cookies propias y de terceros (Google) para analizar el uso de la
+      web y medir la eficacia de nuestros anuncios. Puedes aceptarlas,
+      rechazarlas o elegir cuáles permites. Más información en nuestra
+      <a href="/politica-de-cookies/" class="underline hover:text-slate-900"
+        >Política de Cookies</a
+      >.
+    </p>
+
+    <form id="cookie-preferences" class="mb-4 hidden space-y-3">
+      <label class="flex items-start gap-3 rounded-lg bg-slate-50 p-3">
+        <input type="checkbox" checked disabled class="mt-1" />
+        <span class="text-sm text-slate-700">
+          <strong class="block text-slate-900">Técnicas (siempre activas)</strong>
+          Necesarias para que la web funcione y para recordar tu elección.
+        </span>
+      </label>
+      <label class="flex cursor-pointer items-start gap-3 rounded-lg bg-slate-50 p-3">
+        <input type="checkbox" name="analytics" class="mt-1" />
+        <span class="text-sm text-slate-700">
+          <strong class="block text-slate-900">Analíticas</strong>
+          Google Analytics: nos ayudan a saber qué páginas son más útiles.
+        </span>
+      </label>
+      <label class="flex cursor-pointer items-start gap-3 rounded-lg bg-slate-50 p-3">
+        <input type="checkbox" name="ads" class="mt-1" />
+        <span class="text-sm text-slate-700">
+          <strong class="block text-slate-900">Publicidad</strong>
+          Google Ads: miden si nuestros anuncios funcionan.
+        </span>
+      </label>
+    </form>
+
+    <div class="flex flex-col gap-2 sm:flex-row sm:justify-end">
+      <button
+        type="button"
+        data-cookie-action="configure"
+        class="cursor-pointer rounded-xl px-5 py-2.5 text-sm font-semibold text-slate-700 underline-offset-4 hover:underline"
+      >
+        Configurar
+      </button>
+      <button
+        type="button"
+        data-cookie-action="save"
+        class="hidden cursor-pointer rounded-xl border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-900 hover:bg-slate-50"
+      >
+        Guardar selección
+      </button>
+      <button
+        type="button"
+        data-cookie-action="reject"
+        class="cursor-pointer rounded-xl border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-900 hover:bg-slate-50"
+      >
+        Rechazar
+      </button>
+      <button
+        type="button"
+        data-cookie-action="accept"
+        class="cursor-pointer rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-black"
+      >
+        Aceptar todas
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  type Consent = { v: 1; analytics: boolean; ads: boolean; ts: number };
+  const STORAGE_KEY = "cc-consent";
+
+  declare global {
+    interface Window {
+      gtag?: (...args: unknown[]) => void;
+      dataLayer?: unknown[];
+    }
+  }
+
+  const banner = document.getElementById("cookie-banner");
+  const form = document.getElementById("cookie-preferences") as HTMLFormElement | null;
+
+  function readConsent(): Consent | null {
+    try {
+      const value = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      return value && value.v === 1 ? value : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function applyConsent(consent: Consent) {
+    const ads = consent.ads ? "granted" : "denied";
+    window.gtag?.("consent", "update", {
+      analytics_storage: consent.analytics ? "granted" : "denied",
+      ad_storage: ads,
+      ad_user_data: ads,
+      ad_personalization: ads,
+    });
+    window.dataLayer?.push({ event: "consent_update" });
+  }
+
+  function save(analytics: boolean, ads: boolean) {
+    const consent: Consent = { v: 1, analytics, ads, ts: Date.now() };
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(consent));
+    } catch {
+      // Storage may be unavailable (private mode); consent still applies to this page view.
+    }
+    applyConsent(consent);
+    hide();
+  }
+
+  function setConfigureMode(on: boolean) {
+    form?.classList.toggle("hidden", !on);
+    banner
+      ?.querySelector('[data-cookie-action="save"]')
+      ?.classList.toggle("hidden", !on);
+    banner
+      ?.querySelector('[data-cookie-action="configure"]')
+      ?.classList.toggle("hidden", on);
+  }
+
+  function show(configure = false) {
+    if (!banner) return;
+    const current = readConsent();
+    if (form) {
+      (form.elements.namedItem("analytics") as HTMLInputElement).checked =
+        current?.analytics ?? false;
+      (form.elements.namedItem("ads") as HTMLInputElement).checked =
+        current?.ads ?? false;
+    }
+    setConfigureMode(configure);
+    banner.classList.remove("hidden");
+  }
+
+  function hide() {
+    banner?.classList.add("hidden");
+  }
+
+  banner?.addEventListener("click", (event) => {
+    const action = (event.target as HTMLElement)
+      .closest<HTMLElement>("[data-cookie-action]")
+      ?.dataset.cookieAction;
+    if (action === "accept") save(true, true);
+    else if (action === "reject") save(false, false);
+    else if (action === "configure") setConfigureMode(true);
+    else if (action === "save" && form) {
+      save(
+        (form.elements.namedItem("analytics") as HTMLInputElement).checked,
+        (form.elements.namedItem("ads") as HTMLInputElement).checked,
+      );
+    }
+  });
+
+  document
+    .querySelectorAll("[data-open-cookie-settings]")
+    .forEach((el) => el.addEventListener("click", () => show(true)));
+
+  if (!readConsent()) show();
+</script>
