@@ -1,0 +1,146 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import { clinic } from "../data/clinic";
+
+const crumbs = [
+  { name: "Inicio", path: "/" },
+  { name: "Política de cookies", path: "/politica-de-cookies/" },
+];
+
+const cookies = [
+  {
+    name: "cc-consent (localStorage)",
+    provider: "Propia",
+    purpose: "Recordar tu elección sobre cookies.",
+    type: "Técnica",
+    duration: "Hasta que la borres",
+  },
+  {
+    name: "_ga",
+    provider: "Google Analytics",
+    purpose: "Distinguir usuarios de forma anónima para estadísticas de uso.",
+    type: "Analítica",
+    duration: "2 años",
+  },
+  {
+    name: "_ga_<ID>",
+    provider: "Google Analytics",
+    purpose: "Mantener el estado de la sesión para estadísticas de uso.",
+    type: "Analítica",
+    duration: "2 años",
+  },
+  {
+    name: "_gcl_au",
+    provider: "Google Ads",
+    purpose: "Medir la eficacia de los anuncios (conversiones).",
+    type: "Publicidad",
+    duration: "90 días",
+  },
+  {
+    name: "_gcl_aw, _gcl_dc",
+    provider: "Google Ads",
+    purpose: "Atribuir visitas y contactos al anuncio en el que se hizo clic.",
+    type: "Publicidad",
+    duration: "90 días",
+  },
+];
+---
+
+<BaseLayout
+  title="Política de cookies | Clínica Dental Casado Conde"
+  description="Información sobre las cookies que utiliza la web de la Clínica Dental Casado Conde en Huelva y cómo puedes configurarlas o retirar tu consentimiento."
+  noindex
+>
+  <section class="pb-24 pt-32">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <Breadcrumbs items={crumbs} />
+      <article class="prose prose-slate mt-8 max-w-none">
+        <h1>Política de cookies</h1>
+        <p>
+          Esta web, titularidad de <strong>{clinic.legalName}</strong> (CIF {clinic.taxId},
+          {" "}{clinic.address.street}, {clinic.address.postalCode} {clinic.address.locality}),
+          utiliza cookies y tecnologías similares. A continuación te explicamos
+          cuáles, para qué y cómo puedes gestionarlas.
+        </p>
+
+        <h2>¿Qué son las cookies?</h2>
+        <p>
+          Son pequeños archivos que se guardan en tu navegador cuando visitas una
+          web. Permiten, por ejemplo, recordar tus preferencias u obtener
+          estadísticas anónimas de uso.
+        </p>
+
+        <h2>Cookies que utilizamos</h2>
+        <p>
+          Solo instalamos cookies analíticas y publicitarias si nos das tu
+          consentimiento. Mientras no lo hagas, Google recibe únicamente señales
+          sin cookies, de acuerdo con su «modo de consentimiento».
+        </p>
+        <div class="not-prose overflow-x-auto">
+          <table class="w-full border-collapse text-left text-sm">
+            <thead>
+              <tr class="border-b-2 border-slate-200 text-slate-900">
+                <th class="py-3 pr-4">Cookie</th>
+                <th class="py-3 pr-4">Proveedor</th>
+                <th class="py-3 pr-4">Finalidad</th>
+                <th class="py-3 pr-4">Tipo</th>
+                <th class="py-3">Duración</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                cookies.map((c) => (
+                  <tr class="border-b border-slate-100 text-slate-600">
+                    <td class="py-3 pr-4 font-mono text-xs">{c.name}</td>
+                    <td class="py-3 pr-4">{c.provider}</td>
+                    <td class="py-3 pr-4">{c.purpose}</td>
+                    <td class="py-3 pr-4">{c.type}</td>
+                    <td class="py-3">{c.duration}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Contenidos de terceros</h2>
+        <p>
+          El mapa de Google Maps solo se carga si pulsas «Ver mapa». En ese
+          momento Google puede instalar sus propias cookies, según su
+          <a href="https://policies.google.com/technologies/cookies?hl=es" target="_blank" rel="noopener noreferrer">política de cookies</a>.
+          Los enlaces a WhatsApp e Instagram te llevan a servicios externos con
+          sus propias políticas.
+        </p>
+
+        <h2>Cómo cambiar o retirar tu consentimiento</h2>
+        <p>
+          Puedes cambiar tu elección en cualquier momento desde el enlace
+          «Configurar cookies» del pie de página, o aquí mismo:
+        </p>
+        <p>
+          <button
+            type="button"
+            data-open-cookie-settings
+            class="not-prose cursor-pointer rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-black"
+          >
+            Configurar cookies
+          </button>
+        </p>
+        <p>
+          También puedes borrar o bloquear las cookies desde la configuración de
+          tu navegador (Chrome, Safari, Firefox, Edge…). Si las bloqueas, la web
+          seguirá funcionando con normalidad.
+        </p>
+
+        <h2>Más información</h2>
+        <p>
+          Para cualquier duda sobre el tratamiento de tus datos consulta nuestra
+          {" "}<a href="/privacidad.pdf" target="_blank">Política de Privacidad</a>{" "}
+          o escríbenos a <a href={`mailto:${clinic.email}`}>{clinic.email}</a>.
+        </p>
+        <p class="text-sm text-slate-500">Última actualización: diciembre de 2026.</p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,64 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import ContactSection from "../../components/ContactSection.astro";
+import TreatmentCard from "../../components/TreatmentCard.astro";
+import { absoluteUrl, breadcrumbNode, WEBSITE_ID } from "../../lib/schema";
+import { getTreatments, treatmentPath } from "../../lib/treatments";
+
+const treatments = await getTreatments();
+const path = "/tratamientos/";
+const crumbs = [
+  { name: "Inicio", path: "/" },
+  { name: "Tratamientos", path },
+];
+
+const schema = [
+  {
+    "@type": "CollectionPage",
+    "@id": `${absoluteUrl(path)}#webpage`,
+    url: absoluteUrl(path),
+    name: "Tratamientos dentales en Huelva",
+    inLanguage: "es-ES",
+    isPartOf: { "@id": WEBSITE_ID },
+    breadcrumb: { "@id": `${absoluteUrl(path)}#breadcrumb` },
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: treatments.map((t, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        url: absoluteUrl(treatmentPath(t.id)),
+        name: t.data.name,
+      })),
+    },
+  },
+  breadcrumbNode(path, crumbs),
+];
+---
+
+<BaseLayout
+  title="Tratamientos dentales en Huelva | Casado Conde"
+  description="Implantes, ortodoncia invisible, carillas, blanqueamiento, endodoncia, prótesis y odontopediatría en Huelva. Primera visita gratuita y financiación."
+  schema={schema}
+>
+  <section class="bg-gradient-to-b from-slate-50 to-white pb-20 pt-32">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <Breadcrumbs items={crumbs} />
+      <div class="mb-16 mt-8 max-w-3xl">
+        <h1 class="mb-6 text-4xl font-bold text-slate-900 sm:text-5xl">
+          Tratamientos dentales en Huelva
+        </h1>
+        <p class="text-xl leading-relaxed text-slate-600">
+          En la Clínica Dental Casado Conde cuidamos tu salud bucodental de
+          principio a fin: desde una revisión o una limpieza hasta implantes,
+          ortodoncia o estética dental. Tu primera visita es gratuita, y siempre
+          sales con un diagnóstico claro y un presupuesto cerrado.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {treatments.map((t) => <TreatmentCard treatment={t} headingLevel="h2" />)}
+      </div>
+    </div>
+  </section>
+  <ContactSection />
+</BaseLayout>

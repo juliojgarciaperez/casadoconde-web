@@ -1,0 +1,125 @@
+---
+import { clinic, formatHours } from "../data/clinic";
+import { getTreatments, treatmentPath } from "../lib/treatments";
+import Icon from "./Icon.astro";
+
+const treatments = await getTreatments();
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-black py-16 text-white">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-4">
+      <div>
+        <a href="/" class="mb-6 flex flex-col">
+          <span class="text-2xl font-bold tracking-tight">{clinic.shortName}</span>
+          <span class="text-xs font-medium uppercase tracking-wider text-slate-400">
+            Clínica Dental en Huelva
+          </span>
+        </a>
+        <p class="mb-8 max-w-md leading-relaxed text-slate-400">
+          Profesionales con más de 10 años de experiencia en odontología,
+          combinando tradición familiar con tecnología dental actual.
+        </p>
+        <a
+          href={clinic.instagramUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram de la Clínica Dental Casado Conde"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-slate-800 text-slate-300 transition-colors hover:bg-slate-700 hover:text-white"
+        >
+          <Icon name="instagram" class="h-5 w-5" />
+        </a>
+      </div>
+
+      <div>
+        <h2 class="mb-6 text-lg font-semibold text-white">Tratamientos</h2>
+        <ul class="space-y-3 text-slate-400">
+          {
+            treatments.map((t) => (
+              <li>
+                <a href={treatmentPath(t.id)} class="transition-colors hover:text-white">
+                  {t.data.navLabel} en Huelva
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="mb-6 text-lg font-semibold text-white">Contacto</h2>
+        <address class="space-y-3 not-italic text-slate-400">
+          <p>
+            <a
+              href={clinic.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="transition-colors hover:text-white"
+            >
+              {clinic.address.street}<br />
+              {clinic.address.postalCode}, {clinic.address.locality}
+            </a>
+          </p>
+          <p>
+            <a href={`tel:${clinic.phone.e164}`} class="transition-colors hover:text-white">
+              {clinic.phone.display}
+            </a>
+          </p>
+          <p>
+            <a href={`mailto:${clinic.email}`} class="transition-colors hover:text-white">
+              {clinic.email}
+            </a>
+          </p>
+          {
+            clinic.hours.map((h) => (
+              <p class="text-sm">
+                {h.label}: {formatHours(h.ranges)}
+              </p>
+            ))
+          }
+        </address>
+      </div>
+
+      <div>
+        <h2 class="mb-6 text-lg font-semibold text-white">Legal</h2>
+        <ul class="space-y-3 text-slate-400">
+          <li>
+            <a href="/privacidad.pdf" target="_blank" class="transition-colors hover:text-white">
+              Política de Privacidad
+            </a>
+          </li>
+          <li>
+            <a href="/aviso.pdf" target="_blank" class="transition-colors hover:text-white">
+              Aviso Legal
+            </a>
+          </li>
+          <li>
+            <a href="/politica-de-cookies/" class="transition-colors hover:text-white">
+              Política de Cookies
+            </a>
+          </li>
+          <li>
+            <button
+              type="button"
+              data-open-cookie-settings
+              class="cursor-pointer text-left transition-colors hover:text-white"
+            >
+              Configurar cookies
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div
+      class="mt-12 space-y-2 border-t border-slate-800 pt-8 text-center text-sm text-slate-400"
+    >
+      <p>
+        {clinic.legalName} · CIF {clinic.taxId} · Centro sanitario autorizado
+        por la Junta de Andalucía, nº de registro {clinic.healthRegistry}
+      </p>
+      <p>&copy; {year} {clinic.name}. Todos los derechos reservados.</p>
+    </div>
+  </div>
+</footer>

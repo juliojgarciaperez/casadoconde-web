@@ -1,0 +1,41 @@
+---
+import { treatmentPath, type Treatment } from "../lib/treatments";
+import Icon from "./Icon.astro";
+import TreatmentImage from "./TreatmentImage.astro";
+
+interface Props {
+  treatment: Treatment;
+  headingLevel?: "h2" | "h3";
+}
+
+const { treatment, headingLevel = "h3" } = Astro.props;
+const Heading = headingLevel;
+---
+
+<a
+  href={treatmentPath(treatment.id)}
+  class="group flex flex-col overflow-hidden rounded-2xl border bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+>
+  <div class="aspect-[3/2] overflow-hidden bg-slate-100">
+    <TreatmentImage
+      treatment={treatment}
+      width={600}
+      height={400}
+      sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+      class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+    />
+  </div>
+  <div class="flex flex-1 flex-col p-6">
+    <Heading class="mb-2 text-xl font-bold text-slate-900">
+      {treatment.data.navLabel} en Huelva
+    </Heading>
+    <p class="mb-4 flex-1 leading-relaxed text-slate-600">{treatment.data.summary}</p>
+    <span class="inline-flex items-center gap-1 font-semibold text-slate-900">
+      Más información
+      <Icon
+        name="arrow-right"
+        class="h-4 w-4 transition-transform group-hover:translate-x-1"
+      />
+    </span>
+  </div>
+</a>

@@ -1,0 +1,25 @@
+---
+import Icon, { type IconName } from "./Icon.astro";
+
+interface Props {
+  badge: string;
+  icon: IconName;
+  title: string;
+  id?: string;
+}
+
+const { badge, icon, title, id } = Astro.props;
+---
+
+<div class="mb-16 text-center">
+  <div
+    class="mb-6 inline-flex items-center rounded-full bg-slate-100 px-4 py-2 text-sm font-medium text-slate-700"
+  >
+    <Icon name={icon} class="mr-2 h-4 w-4" />
+    {badge}
+  </div>
+  <h2 id={id} class="mb-6 text-4xl font-bold text-slate-900 sm:text-5xl">{title}</h2>
+  <div class="mx-auto max-w-3xl text-xl leading-relaxed text-slate-600">
+    <slot />
+  </div>
+</div>

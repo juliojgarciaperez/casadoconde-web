@@ -1,0 +1,156 @@
+---
+import { clinic, formatHours, whatsappUrl } from "../data/clinic";
+import Icon from "./Icon.astro";
+
+interface Props {
+  title?: string;
+  whatsappMessage?: string;
+}
+
+const {
+  title = "Pide cita en tu clínica dental de Huelva",
+  whatsappMessage,
+} = Astro.props;
+
+const rows = [
+  {
+    href: clinic.mapsUrl,
+    icon: "map-pin" as const,
+    label: "Ubicación",
+    value: `${clinic.address.street}, ${clinic.address.postalCode} ${clinic.address.locality} ↗`,
+    external: true,
+  },
+  {
+    href: `tel:${clinic.phone.e164}`,
+    icon: "phone" as const,
+    label: "Teléfono",
+    value: clinic.phone.display,
+    track: "phone",
+  },
+  {
+    href: whatsappUrl(whatsappMessage),
+    icon: "message-circle" as const,
+    label: "WhatsApp",
+    value: `${clinic.phone.display} ↗`,
+    external: true,
+    track: "whatsapp",
+  },
+  {
+    href: `mailto:${clinic.email}`,
+    icon: "mail" as const,
+    label: "Email",
+    value: clinic.email,
+    track: "email",
+  },
+];
+---
+
+<section
+  id="contact"
+  class="bg-gradient-to-br from-slate-800 via-slate-900 to-black py-24 text-white"
+>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 gap-16 lg:grid-cols-2">
+      <div>
+        <div
+          class="mb-8 inline-flex items-center rounded-full bg-white/10 px-4 py-2 text-sm font-medium text-slate-200"
+        >
+          <Icon name="phone" class="mr-2 h-4 w-4" />
+          Contacto
+        </div>
+        <h2 class="mb-8 text-4xl font-bold sm:text-5xl">{title}</h2>
+        <p class="mb-2 text-xl leading-relaxed text-slate-300">
+          Estamos aquí para cuidar de tu sonrisa. Contáctanos para una
+          evaluación personalizada.
+        </p>
+        <p class="mb-12 text-xl leading-relaxed text-slate-300">
+          Tu primera visita siempre será <strong>gratuita y sin compromiso</strong>.
+        </p>
+        <div class="space-y-6">
+          {
+            rows.map((row) => (
+              <a
+                href={row.href}
+                target={row.external ? "_blank" : undefined}
+                rel={row.external ? "noopener noreferrer" : undefined}
+                data-track={row.track}
+                data-track-location="contact"
+                class="flex items-start rounded p-1 transition-colors hover:bg-white/10 hover:text-white"
+              >
+                <div class="mr-6 mt-1 flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/10">
+                  <Icon name={row.icon} class="h-6 w-6 text-slate-300" />
+                </div>
+                <div>
+                  <p class="mb-1 text-lg font-semibold text-white">{row.label}</p>
+                  <p class="text-slate-300">{row.value}</p>
+                </div>
+              </a>
+            ))
+          }
+          <div class="flex items-start p-1">
+            <div
+              class="mr-6 mt-1 flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/10"
+            >
+              <Icon name="clock" class="h-6 w-6 text-slate-300" />
+            </div>
+            <div>
+              <p class="mb-1 text-lg font-semibold text-white">Horario</p>
+              <div class="space-y-1 text-slate-300">
+                {clinic.hours.map((h) => <p>{h.label}: {formatHours(h.ranges)}</p>)}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        data-map
+        class="relative flex min-h-80 items-center justify-center overflow-hidden rounded-2xl bg-white/5 lg:min-h-[28rem]"
+      >
+        <div class="space-y-4 p-8 text-center">
+          <Icon name="map-pin" class="mx-auto h-10 w-10 text-slate-300" />
+          <p class="text-lg font-semibold">
+            {clinic.address.street}, {clinic.address.postalCode} {clinic.address.locality}
+          </p>
+          <p class="text-sm text-slate-400">
+            En el centro de Huelva. Al cargar el mapa, Google puede instalar
+            cookies propias.
+          </p>
+          <div class="flex flex-col justify-center gap-3 sm:flex-row">
+            <button
+              type="button"
+              data-load-map
+              class="cursor-pointer rounded-xl bg-white px-5 py-3 text-sm font-semibold text-slate-900 transition-colors hover:bg-slate-100"
+            >
+              Ver mapa
+            </button>
+            <a
+              href={clinic.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rounded-xl border border-white/20 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+            >
+              Abrir en Google Maps ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>("[data-load-map]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const container = button.closest<HTMLElement>("[data-map]");
+      if (!container) return;
+      const iframe = document.createElement("iframe");
+      iframe.title =
+        "Mapa de la Clínica Dental Casado Conde en Paseo Independencia 41, Huelva";
+      iframe.src =
+        "https://maps.google.com/maps?q=Cl%C3%ADnica%20Dental%20Casado%20Conde%2C%20Paseo%20Independencia%2041%2C%2021002%20Huelva&z=16&output=embed";
+      iframe.className = "absolute inset-0 h-full w-full border-0";
+      iframe.referrerPolicy = "no-referrer-when-downgrade";
+      container.replaceChildren(iframe);
+    });
+  });
+</script>
